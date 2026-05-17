@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Weather Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="particle-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <header class="app-header">
+            <h1>Aero<span class="highlight">Cast</span></h1>
+            <p>Next-Gen Weather Intelligence</p>
+        </header>
+
+        <section class="controls glass-card">
+            <div class="input-group">
+                <label for="city-input">Location</label>
+                <div class="input-wrapper">
+                    <span class="icon">📍</span>
+                    <input type="text" id="city-input" placeholder="Enter city name..." value="Agra">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="days-input">Forecast Days</label>
+                <div class="input-wrapper">
+                    <span class="icon">📅</span>
+                    <input type="number" id="days-input" min="1" max="14" value="2">
+                </div>
+            </div>
+
+            <button id="fetch-btn" class="neon-btn">
+                <span>Analyze Weather</span>
+            </button>
+        </section>
+
+        <main id="weather-display" class="loading-state">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p>Establishing Connection...</p>
+            </div>
+
+            <div class="weather-content">
+                <div class="current-weather glass-card">
+                    <div class="location-badge">
+                        <span id="region-country">Uttar Pradesh, India</span>
+                    </div>
+                    <h2 id="city-name" class="gradient-text">Agra</h2>
+                    
+                    <div class="weather-main">
+                        <div class="temp-block">
+                            <span id="current-temp" class="massive-temp">41.1°</span>
+                            <span id="current-condition" class="condition-text">Clear</span>
+                        </div>
+                        <div id="current-icon" class="weather-emoji">☀️</div>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <h3 class="section-title">Projection Data</h3>
+                    <div id="forecast-grid" class="forecast-grid">
+                        <!-- Forecast cards injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="error-content glass-card border-red">
+                <span class="error-icon">⚠️</span>
+                <h3>Connection Failed</h3>
+                <p>Unable to retrieve atmospheric data. Ensure the local API is running on port 8080.</p>
+                <button id="retry-btn" class="neon-btn red">Retry Connection</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
